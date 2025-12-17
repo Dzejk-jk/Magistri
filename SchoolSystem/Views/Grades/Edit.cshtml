@@ -1,0 +1,22 @@
+﻿@model GradeDTO
+
+<form asp-action="Edit" method="post">
+    <h4>Edit grade</h4>
+    <div>
+        <label class="control-label" asp-for="StudentId"></label>
+        @* <select class="form-control" asp-for="StudentId" asp-items="ViewBag.Students"></select> *@
+        <select class="form-control" asp-for="StudentId" asp-items="@ViewData["Students"] as SelectList"></select>
+
+        <label class="control-label" asp-for="SubjectId"></label>
+        <select class="form-control" asp-for="SubjectId" asp-items="ViewBag.Subjects"></select>
+
+        <label asp-for="Topic"></label>
+        <input type="text" placeholder="What was examined" class="form-control" asp-for="Topic" />
+
+        <label asp-for="Mark"></label>
+        <input type="number" placeholder="Mark" class="form-control" min="1" max="5" asp-for="Mark" />
+    </div>
+    <div>
+        <input class="btn btn-success" type="submit" value="Save changes" />
+    </div>
+</form>

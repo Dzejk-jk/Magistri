@@ -1,0 +1,10 @@
+﻿@model SubjectDTO
+
+<h4>Edit a subject</h4>
+<form asp-action="Edit">
+    <div class="form-group">
+        <label asp-for="@Model.Name"></label>
+        <input type="text" asp-for="@Model.Name" class="form-control" />
+    </div>
+    <input type="submit" class="btn btn-success" value="Edit" />
+</form>

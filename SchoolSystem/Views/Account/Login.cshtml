@@ -1,0 +1,17 @@
+﻿@model LoginViewModel
+<h1>Login</h1>
+<div class="text-danger" asp-validation-summary="ModelOnly"></div>
+
+<form asp-action="Login" method="post">
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div>
+        <label asp-for="UserName"></label>
+        <input asp-for="UserName" class="form-control" />
+
+        <label asp-for="Password"></label>
+        <input type="password" asp-for="Password" class="form-control" />
+
+        <input type="checkbox" asp-for="Remember" class="me-1"/> Remember
+    </div>
+    <button class="btn btn-success" type="submit">Log In</button>
+</form>

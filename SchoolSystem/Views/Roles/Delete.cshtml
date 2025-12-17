@@ -1,0 +1,12 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IdentityRole
+
+<h1 class="bg-danger text-white">Delete Role?</h1>
+<p>@Model.Name</p>
+<p>(ID: @Model.Id)</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-sm btn-danger">
+        Delete
+    </button>
+</form>

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<StudentDTO> 
+
+<h1>List of all students</h1> 
+
+<form method="post" enctype="multipart/form-data" class="mb-2" asp-controller="FileUpload" asp-action="Upload">
+    <div>
+        <input type="file" name="file" />
+        @*pozor, na name je zavisle jmeno parametru, cili souboru predavaneho do controlleru. Pokud se parametr ukládací metody v StudentContolleru jmenuje file, musi i name inputu byt file*@
+        <input type="submit" value="Upload" />
+    </div>
+</form>
+
+<form method="get" asp-action="Search">
+    <label for="search">Search the site:</label>
+    <input list="search-students" type="search" id="search" name="q" />
+    <datalist id="search-students">
+        @foreach (var student in Model) {
+            <option value="@student.LastName @student.FirstName"></option>
+        }
+    </datalist>
+    <button type="submit" class="btn btn-success">Search</button>
+</form>
+
+<a class="btn btn-success mb-2" asp-action="CancelFilter">Cancel filter</a>
+
+@foreach (var item in Model) { 
+    <div class="border border-1 border-dark p-2 "> 
+        <h5>@item.FirstName @item.LastName</h5> 
+        Id: @item.Id 
+        <p>Date of Birth: "@item.DateOfBirth.ToString()"</p> 
+        <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a> 
+        @* <form method="post">  *@
+            <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a> 
+        @* </form>  *@
+    </div>
+} 
+
+
+<hr /> 
+<div> 
+    <a class="btn btn-success" asp-action="Create">Create</a> 
+</div> 
